@@ -13,13 +13,13 @@
 │   └── index.test.js             # test suite
 ├── .github/
 │   └── workflows/
-│       └── ci.yml                # GitHub Actions — runs tests on every push
+│       └── ci.yml                # GitHub Actions : runs tests on every push
 └── package.json
 ```
 
 ---
 
-## Part 1 — `sayHello` and core matchers
+## Part 1 : `sayHello` and core matchers
 
 ### What is already implemented
 
@@ -43,7 +43,7 @@ npm install
 npm test
 ```
 
-### `it.each` — parametrised throw tests
+### `it.each` : parametrised throw tests
 
 Instead of writing one `it` block per invalid input, `it.each` runs the same assertion for every row:
 
@@ -64,10 +64,10 @@ Each row produces a **separate named test** in the output. `%s` is replaced with
 
 ---
 
-## Part 2 — New matchers : Users & Posts
+## Part 2 : New matchers : Users & Posts
 
 This part introduces richer matchers by adding two new modules: `src/users.js` and `src/posts.js`.
-The tests are written first — all failing. You implement one function at a time.
+The tests are written first : all failing. You implement one function at a time.
 
 ### Setup
 
@@ -117,13 +117,13 @@ export function countPostsByAuthor(posts, authorId) {
 }
 ```
 
-Run `npm test` — you should see **17 failing tests**. That is correct. This is the RED phase.
+Run `npm test` : you should see **17 failing tests**. That is correct. This is the RED phase.
 
 ---
 
 ### Cycle 1 · `createUser` · `toEqual` + `toHaveProperty`
 
-`toEqual` checks **deep equality** — every key and nested value must match exactly.
+`toEqual` checks **deep equality** : every key and nested value must match exactly.
 `toHaveProperty("address.city", "Paris")` reaches into nested objects with dot-notation.
 
 ```js
@@ -152,7 +152,7 @@ export function createUser({
 
 ### Cycle 2 · `formatUser` · `toMatchObject` + `toBeUndefined`
 
-`toMatchObject` is a **partial** check — the object only needs to contain the specified keys.
+`toMatchObject` is a **partial** check : the object only needs to contain the specified keys.
 `toBeUndefined()` confirms a field is completely absent from the result.
 
 ```js
@@ -167,7 +167,7 @@ export function formatUser(user) {
 
 `toContain` checks a **primitive** exists in an array.
 `toHaveLength(n)` checks the array has exactly `n` elements.
-Spread (`...`) is required — mutating the original user would fail the immutability test.
+Spread (`...`) is required : mutating the original user would fail the immutability test.
 
 ```js
 export function addSkill(user, skill) {
@@ -179,7 +179,7 @@ export function addSkill(user, skill) {
 
 ### Cycle 4 · `findUserByEmail` · `toMatchObject` + `toBeNull`
 
-`toBeNull()` asserts the value is strictly `null` — not `undefined`, not `false`.
+`toBeNull()` asserts the value is strictly `null` : not `undefined`, not `false`.
 `.find()` returns `undefined` when nothing matches; `?? null` converts it.
 
 ```js
@@ -193,7 +193,7 @@ export function findUserByEmail(users, email) {
 ### Cycle 5 · `filterUsersByCountry` · `toHaveLength` + `toContainEqual`
 
 `toContainEqual` checks an array contains an object that **deeply equals** the matcher.
-`expect.objectContaining({ name: "Alice" })` is an asymmetric matcher — the object just needs at least that key.
+`expect.objectContaining({ name: "Alice" })` is an asymmetric matcher : the object just needs at least that key.
 
 ```js
 export function filterUsersByCountry(users, country) {
@@ -205,7 +205,7 @@ export function filterUsersByCountry(users, country) {
 
 ### Cycle 6 · `createPost` · `toMatchObject` + `toBeDefined` + `toContain` + `toHaveLength`
 
-`toBeDefined()` passes as long as the value is not `undefined` — used here for `createdAt`.
+`toBeDefined()` passes as long as the value is not `undefined` : used here for `createdAt`.
 `toMatchObject` is preferred over `toEqual` when you don't want to assert the exact `id` or timestamp.
 
 ```js
@@ -237,7 +237,7 @@ export function getPostsByAuthor(posts, authorId) {
 
 ### Cycle 8 · `countPostsByAuthor` · `toBeGreaterThan`
 
-`toBeGreaterThan(n)` asserts a number is above `n` — useful for range checks without caring about the exact value.
+`toBeGreaterThan(n)` asserts a number is above `n` : useful for range checks without caring about the exact value.
 
 ```js
 export function countPostsByAuthor(posts, authorId) {
