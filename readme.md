@@ -2,7 +2,7 @@
 
 ## CI Status
 
-[![CI](./.github/workflows/ci.yml/badge.svg)](./.github/workflows/ci.yml)
+[![CI](https://github.com/lostmart/test-test-erase/actions/workflows/ci.yml/badge.svg)](https://github.com/lostmart/test-test-erase/actions/workflows/ci.yml)
 
 ## Project Structure
 
