@@ -10,7 +10,11 @@ describe("Hello to Bob", () => {
 
   it.each([
     [12, "a number"],
-    [null, "a null value"],
+    [true, "a boolean"],
+    [null, "null"],
+    [undefined, "undefined"],
+    [{ name: "Bob" }, "an object"],
+    [[1, 2, 3], "an array"],
   ])("throws when passed baby the %s (%s)", (input) => {
     expect(() => sayHello(input)).toThrow(ERROR_MESSAGES.stringError);
   });
