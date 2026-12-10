@@ -1,10 +1,11 @@
 {
-  "name": "test-start",
+  "name": "test-test-erase",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Unit testing intro with Vitest",
+  "main": "src/index.js",
   "scripts": {
-    "test": "vitest"
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "keywords": [],
   "author": "",
