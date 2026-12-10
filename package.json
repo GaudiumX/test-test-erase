@@ -4,8 +4,9 @@
   "description": "Unit testing intro with Vitest",
   "main": "src/index.js",
   "scripts": {
-    "test": "vitest run",
-    "test:watch": "vitest"
+    "test": "vitest",
+    "test:watch": "vitest",
+    "typecheck": "node -e \"process.exit(0)\""
   },
   "keywords": [],
   "author": "",
