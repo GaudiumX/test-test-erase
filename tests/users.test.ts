@@ -15,6 +15,7 @@ describe("user related fns", () => {
       name: "example name",
     });
   });
+
   it("check for object formatting", () => {
     const newUser = createUser({
       avatar: "image.jpeg",
@@ -23,7 +24,9 @@ describe("user related fns", () => {
     });
 
     expect(newUser).toMatchObject({
-        
+      email: "example@example.com",
+      name: "example name",
     });
+    expect(newUser).toHaveProperty("avatar", "image.jpeg");
   });
 });
